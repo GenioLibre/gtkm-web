@@ -36,3 +36,13 @@ Para publicarla gratis: en GitHub → **Settings → Pages → Deploy from branc
 - Recursos gratis: PDFs con registro por email (Wix Forms / Members) según el recurso.
 - Comunidad: empezar con comentarios del blog; luego Wix Forum si crece.
 - Diseño pensado primero para móvil.
+
+## Editar páginas
+
+Cabecera, menú y pie están en `tools/build.py`. Cambiar ahí y correr:
+
+```
+python tools/build.py .
+```
+
+Eso vuelve a crear los 7 archivos `.html`.
