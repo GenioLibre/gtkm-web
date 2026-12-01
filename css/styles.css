@@ -373,3 +373,8 @@ em { font-style: italic; }
   * { transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Fotos reales: ocultar etiqueta del placeholder */
+.ph:has(img)::after { display: none; }
+.hero-media .ph img { object-position: center top; }
+.price--tbc { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

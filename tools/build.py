@@ -57,7 +57,7 @@ def head(title, desc):
 
 
 FOOT = f"""</main>
-<section class="section section--rose newsletter">
+<section class="section section--rose newsletter" id="newsletter">
   <div class="wrap">
     <span class="eyebrow">Let's grow together</span>
     <h2>Good things grow in community.</h2>
@@ -82,7 +82,7 @@ FOOT = f"""</main>
         </div>
       </div>
       <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
-      <div><h4>About</h4><ul><li><a href="index.html#story">Our Story</a></li><li><a href="#">Contact</a></li><li><a href="#">Write for Us</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="index.html#story">Our Story</a></li><li><a href="#">Contact</a></li><li><a href="#">Write for Us</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
       <div><h4>Support</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns &amp; Refunds</a></li><li><a href="#">FAQ</a></li><li><a href="#">Order Status</a></li></ul></div>
       <div><h4>Policies</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
     </div>
@@ -104,8 +104,13 @@ FOOT = f"""</main>
 """
 
 
-def ph(n, label, extra=""):
-    return f'<div class="ph ph--{n} {extra}" data-label="{label}"></div>'
+IMG = {1: "02_self_discovery.png", 2: "04_personal_growth.png", 3: "03_emotional_wellbeing.png",
+       4: "10_writing.png", 5: "09_lake.png", 6: "07_mindful_living.png"}
+
+
+def ph(n, label, extra="", img=None):
+    inner = f'<img src="assets/{img}" alt="{label}" loading="lazy">' if img else ""
+    return f'<div class="ph ph--{n} {extra}" data-label="{label}">{inner}</div>'
 
 
 def page_hero(num, eyebrow, title, lead, n=1, label="Editorial image"):
@@ -121,9 +126,10 @@ def topics(items):
     return '<div class="topics">' + ''.join(f'<a class="topic" href="#">{t}<span class="arrow">↗</span></a>' for t in items) + '</div>'
 
 
-def post(n, cat, title, text, catkey="", label="Article image"):
+def post(n, cat, title, text, catkey="", label="Article image", img="default"):
+    img = IMG.get(n) if img == "default" else img
     return f"""<a class="post-card reveal" href="#" data-cat="{catkey}">
-  {ph(n, label)}
+  {ph(n, title, img=img)}
   <span class="cat">{cat}</span>
   <h3>{title}</h3>
   <p>{text}</p>
@@ -137,7 +143,7 @@ def product(n, name, price, why, tag="", cat=""):
   <div class="ph ph--{n}" data-label="Product photo">{t}</div>
   <h3>{name}</h3>
   <p class="why">{why}</p>
-  <div class="row"><span class="price">${price:.2f}</span><button class="btn" data-add="{name}" data-price="{price}">Add to Cart</button></div>
+  <div class="row"><span class="price price--tbc">Price TBC</span><button class="btn" data-add="{name}" data-price="0">Add to Cart</button></div>
 </div>"""
 
 
@@ -151,12 +157,12 @@ def resource(typ, title, text, access="Free download · email required"):
 
 
 AREAS = [
-    ("discover.html", "Discover Yourself", "Get to know the person you are becoming.", 1),
-    ("grow.html", "Grow With Intention", "Small, practical steps for meaningful change.", 2),
-    ("community.html", "Our Community", "Share, converse and learn together.", 3),
-    ("learn.html", "Learn &amp; Explore", "Articles, interviews, books and guides.", 4),
-    ("shop.html", "Tools for Your Journey", "Thoughtful products to walk with you.", 5),
-    ("resources.html", "Free Resources", "Worksheets and guides to download.", 6),
+    ("discover.html", "Discover Yourself", "Get to know the person you are becoming.", 1, "10_writing.png"),
+    ("grow.html", "Grow With Intention", "Small, practical steps for meaningful change.", 2, "05_purpose_direction.png"),
+    ("community.html", "Our Community", "Share, converse and learn together.", 3, "06_relationships.png"),
+    ("learn.html", "Learn &amp; Explore", "Articles, interviews, books and guides.", 4, "04_personal_growth.png"),
+    ("shop.html", "Tools for Your Journey", "Thoughtful products to walk with you.", 5, "08_books.png"),
+    ("resources.html", "Free Resources", "Worksheets and guides to download.", 6, "11_resources.png"),
 ]
 
 # ---------------- HOME ----------------
@@ -172,7 +178,7 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
         <a class="btn btn--ghost" href="#story">Our Story</a>
       </div>
     </div>
-    <div class="hero-media">{ph(1, "Hero — editorial, natural light", "ph--tall")}<span class="hero-tag">Begin your journey</span></div>
+    <div class="hero-media">{ph(1, "Notebook and pen — your journey starts with you", "ph--tall", "01_banner_hero.png")}</div>
   </div>
 </section>
 
@@ -184,7 +190,7 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
       <p class="lead">Six paths to a deeper connection with yourself and the world around you.</p>
     </div>
     <div class="grid grid-3">
-      {''.join(f'''<a class="area-card reveal" href="{h}">{ph(n, t)}<div class="meta"><div><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p></div><span class="arrow">↗</span></div></a>''' for i, (h, t, d, n) in enumerate(AREAS))}
+      {''.join(f'''<a class="area-card reveal" href="{h}">{ph(n, t, img=im)}<div class="meta"><div><span class="n">0{i+1}</span><h3>{t}</h3><p>{d}</p></div><span class="arrow">↗</span></div></a>''' for i, (h, t, d, n, im) in enumerate(AREAS))}
     </div>
   </div>
 </section>
@@ -208,9 +214,9 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">The GTKM Journal</span><h2>Notes for the journey</h2></div><a class="link" href="learn.html">View all articles →</a></div>
     <div class="grid grid-3">
-      {post(4, "Self-Discovery", "The art of getting to know yourself", "Why self-knowledge is the quiet foundation of every meaningful change.")}
-      {post(5, "Mindful Living", "Finding clarity in the quiet moments", "Simple practices to slow down and listen to what matters.")}
-      {post(2, "Personal Growth", "Small habits, meaningful change", "How tiny daily choices shape the person you are becoming.")}
+      {post(4, "Self-Discovery", "The art of getting to know yourself", "Why self-knowledge is the quiet foundation of every meaningful change.", img="02_self_discovery.png")}
+      {post(5, "Mindful Living", "Finding clarity in the quiet moments", "Simple practices to slow down and listen to what matters.", img="09_lake.png")}
+      {post(2, "Personal Growth", "Small habits, meaningful change", "How tiny daily choices shape the person you are becoming.", img="07_mindful_living.png")}
     </div>
   </div>
 </section>
@@ -218,7 +224,7 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="split reveal">
-      {ph(6, "Free resource image")}
+      {ph(6, "Writing in a worksheet", img="11_resources.png")}
       <div class="split-text">
         <span class="eyebrow">Free resource</span>
         <h2>Discover your core values.</h2>
@@ -229,19 +235,15 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
   </div>
 </section>
 
-<section class="section section--ivory">
+<section class="section section--ivory" id="community">
   <div class="wrap grid grid-2" style="align-items:center">
+    {ph(3, "A quiet moment of reflection", "ph--tall", "03_emotional_wellbeing.png")}
     <div>
-      <span class="eyebrow">Community · Question of the month</span>
+      <span class="eyebrow">Our Community · Question of the month</span>
       <h2>What does living with intention look like for you?</h2>
-      <p class="lead">Share your answer, read others' reflections and take part in this month's 30-day gratitude challenge.</p>
-      <div class="btn-row"><a class="btn" href="community.html">Join the conversation →</a></div>
-    </div>
-    <div class="prompt-box reveal">
-      <span class="eyebrow">This month's challenge</span>
-      <q>30 days of gratitude</q>
-      <p style="color:var(--muted)">One small reflection a day. Start anytime.</p>
-      <a class="link" href="community.html">Take the challenge →</a>
+      <p class="lead">This is a space to share experiences, read other reflections and support each other. Tell us your answer — every story helps someone else on their journey.</p>
+      <div class="btn-row"><a class="btn" href="community.html">Join the Conversation →</a></div>
+      <p style="margin-top:28px;font-size:13px;color:var(--muted)">This month's challenge: <a class="link" href="community.html">30 days of gratitude →</a></p>
     </div>
   </div>
 </section>
@@ -255,8 +257,8 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
         <span class="eyebrow">The book</span>
         <h2>Getting to Know Me</h2>
         <p class="lead">The heart of the project: guided questions and reflections to discover who you are, what you value and where you want to go.</p>
-        <p class="price" style="font-size:32px">$24.00</p>
-        <div class="btn-row"><button class="btn" data-add="Getting to Know Me Book" data-price="24">Shop Now →</button><a class="btn btn--ghost" href="shop.html">Learn more</a></div>
+        <p class="price price--tbc" style="font-size:22px">Price TBC</p>
+        <div class="btn-row"><button class="btn" data-add="Getting to Know Me Book" data-price="0">Shop Now →</button><a class="btn btn--ghost" href="shop.html">Learn more</a></div>
       </div>
     </div>
     <div class="grid grid-3">
@@ -310,7 +312,7 @@ discover = head("Discover Yourself — GTKM", "Self-knowledge and personal disco
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:0"><div class="wrap"><div class="split reveal">{ph(4, "Worksheet image")}<div class="split-text"><span class="eyebrow">Related free resource</span><h2>Discover Your Core Values Worksheet</h2><p class="lead">Print it, fill it in, keep it close.</p><div class="btn-row"><a class="btn" href="resources.html">Download free →</a></div></div></div></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="split reveal">{ph(4, "Writing in a worksheet", img="11_resources.png")}<div class="split-text"><span class="eyebrow">Related free resource</span><h2>Discover Your Core Values Worksheet</h2><p class="lead">Print it, fill it in, keep it close.</p><div class="btn-row"><a class="btn" href="resources.html">Download free →</a></div></div></div></div></section>
 """ + FOOT
 
 # ---------------- GROW ----------------
@@ -435,8 +437,8 @@ shop = head("Tools for Your Journey | Shop — GTKM", "Thoughtful products to ac
         <h2>Getting to Know Me</h2>
         <p class="lead">Guided questions and reflections to discover who you are, what you value and where you want to go.</p>
         <p style="font-size:14px;color:var(--muted)"><strong style="color:var(--burgundy)">Why it matters:</strong> it's the foundation of the whole project — a companion for honest self-discovery.</p>
-        <p class="price" style="font-size:32px">$24.00</p>
-        <div class="btn-row"><button class="btn" data-add="Getting to Know Me Book" data-price="24">Add to Cart</button></div>
+        <p class="price price--tbc" style="font-size:22px">Price TBC</p>
+        <div class="btn-row"><button class="btn" data-add="Getting to Know Me Book" data-price="0">Add to Cart</button></div>
       </div>
     </div>
     <div class="chips" data-target="#products">
