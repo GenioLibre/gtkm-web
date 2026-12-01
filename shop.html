@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools for Your Journey | Shop — GTKM</title>
+<meta name="description" content="Thoughtful products to accompany your journey.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="announce">A little closer to yourself, every day.</div>
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="GTKM home"><img src="assets/logo.png" alt="GTKM — Getting to Know Me Project"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="discover.html">Discover Yourself</a><a href="grow.html">Grow With Intention</a><a href="community.html">Our Community</a><a href="learn.html">Learn &amp; Explore</a><a href="shop.html">Shop</a><a href="resources.html">Free Resources</a>
+    </nav>
+    <div class="header-icons">
+      <button class="icon-btn" data-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="icon-btn hide-sm" href="#" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+      <button class="icon-btn" data-cart aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count">0</span></button>
+      <button class="icon-btn menu-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="search-bar"><div class="wrap"><input type="search" placeholder="Search articles, resources, products…" aria-label="Search"></div></div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <div><span class="num">05</span><span class="eyebrow">Tools for Your Journey</span><h1>Thoughtful tools for your <em>journey.</em></h1></div>
+    <p class="lead">Every product is designed to help you pause, reflect and grow — an extension of the GTKM mission.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="featured-product reveal">
+      <div class="ph ph--3" data-label="Getting to Know Me Book"></div>
+      <div>
+        <span class="eyebrow">Featured · The book</span>
+        <h2>Getting to Know Me</h2>
+        <p class="lead">Guided questions and reflections to discover who you are, what you value and where you want to go.</p>
+        <p style="font-size:14px;color:var(--muted)"><strong style="color:var(--burgundy)">Why it matters:</strong> it's the foundation of the whole project — a companion for honest self-discovery.</p>
+        <p class="price" style="font-size:32px">$24.00</p>
+        <div class="btn-row"><button class="btn" data-add="Getting to Know Me Book" data-price="24">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="chips" data-target="#products">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="paper">Journals &amp; planners</button>
+      <button class="chip" data-filter="cards">Cards &amp; stationery</button>
+      <button class="chip" data-filter="wear">Hats &amp; totes</button>
+      <button class="chip" data-filter="gifts">Gifts</button>
+    </div>
+    <div class="grid grid-3" id="products">
+      <div class="product-card reveal" data-cat="paper">
+  <div class="ph ph--2" data-label="Product photo"></div>
+  <h3>Intention Journal</h3>
+  <p class="why">A daily space to write, reflect and track your growth.</p>
+  <div class="row"><span class="price">$28.00</span><button class="btn" data-add="Intention Journal" data-price="28">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="paper">
+  <div class="ph ph--4" data-label="Product photo"></div>
+  <h3>90-Day Planner</h3>
+  <p class="why">Plan your goals with your values at the center.</p>
+  <div class="row"><span class="price">$32.00</span><button class="btn" data-add="90-Day Planner" data-price="32">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="paper">
+  <div class="ph ph--1" data-label="Product photo"></div>
+  <h3>Vision Board Kit</h3>
+  <p class="why">Everything you need to picture the life you want.</p>
+  <div class="row"><span class="price">$26.00</span><button class="btn" data-add="Vision Board Kit" data-price="26">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="wear">
+  <div class="ph ph--6" data-label="Product photo"><span class="tag">New</span></div>
+  <h3>Word of the Month Hat</h3>
+  <p class="why">Wear your intention. A new word every month.</p>
+  <div class="row"><span class="price">$32.00</span><button class="btn" data-add="Word of the Month Hat" data-price="32">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="wear">
+  <div class="ph ph--5" data-label="Product photo"></div>
+  <h3>GTKM Tote Bag</h3>
+  <p class="why">Carry a gentle reminder wherever you go.</p>
+  <div class="row"><span class="price">$22.00</span><button class="btn" data-add="GTKM Tote Bag" data-price="22">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="cards">
+  <div class="ph ph--4" data-label="Product photo"></div>
+  <h3>Affirmation Cards</h3>
+  <p class="why">52 gentle reminders to keep you close to yourself.</p>
+  <div class="row"><span class="price">$18.00</span><button class="btn" data-add="Affirmation Cards" data-price="18">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="cards">
+  <div class="ph ph--2" data-label="Product photo"></div>
+  <h3>Bookmarks &amp; Stickers Set</h3>
+  <p class="why">Little words of encouragement for every page.</p>
+  <div class="row"><span class="price">$10.00</span><button class="btn" data-add="Bookmarks &amp; Stickers Set" data-price="10">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="cards">
+  <div class="ph ph--3" data-label="Product photo"></div>
+  <h3>Desk Reminder</h3>
+  <p class="why">A daily intention, right where you work.</p>
+  <div class="row"><span class="price">$16.00</span><button class="btn" data-add="Desk Reminder" data-price="16">Add to Cart</button></div>
+</div>
+      <div class="product-card reveal" data-cat="gifts">
+  <div class="ph ph--6" data-label="Product photo"><span class="tag">Gift</span></div>
+  <h3>Self-Care Gift Box</h3>
+  <p class="why">A curated box to gift reflection and care.</p>
+  <div class="row"><span class="price">$58.00</span><button class="btn" data-add="Self-Care Gift Box" data-price="58">Add to Cart</button></div>
+</div>
+    </div>
+  </div>
+</section>
+<section class="section section--ivory center">
+  <div class="wrap">
+    <span class="eyebrow">Secure checkout</span>
+    <h2>Shop with confidence.</h2>
+    <p class="lead">Secure payment with PayPal · Order confirmation by email · Easy returns.</p>
+  </div>
+</section>
+</main>
+<section class="section section--rose newsletter">
+  <div class="wrap">
+    <span class="eyebrow">Let's grow together</span>
+    <h2>Good things grow in community.</h2>
+    <p>Thoughtful reflections, fresh articles, monthly challenges and free resources — delivered to your inbox.</p>
+    <form class="nl-form" data-demo="Thank you. Welcome to the journey.">
+      <input type="email" placeholder="Your email address" required aria-label="Email">
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+    <p class="nl-note">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><img src="assets/logo.png" alt="GTKM"></a>
+        <p>A space to discover, reflect and grow.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M11 8c3-1 6 1 5 4s-4 3-5 1m0-5-2 10"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="discover.html">Discover Yourself</a></li><li><a href="grow.html">Grow With Intention</a></li><li><a href="community.html">Our Community</a></li><li><a href="learn.html">Learn &amp; Explore</a></li><li><a href="shop.html">Shop</a></li><li><a href="resources.html">Free Resources</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="index.html#story">Our Story</a></li><li><a href="#">Contact</a></li><li><a href="#">Write for Us</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns &amp; Refunds</a></li><li><a href="#">FAQ</a></li><li><a href="#">Order Status</a></li></ul></div>
+      <div><h4>Policies</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Getting to Know Me Project</span><span>Made for the journey.</span></div>
+  </div>
+</footer>
+<aside class="drawer" aria-label="Cart">
+  <div class="drawer-head"><h3>Your cart</h3><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+  <div class="drawer-items"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><span>$0.00</span></div>
+    <a class="btn" href="#">Checkout</a>
+  </div>
+</aside>
+<div class="drawer-bg"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
