@@ -137,10 +137,16 @@ def post(n, cat, title, text, catkey="", label="Article image", img="default"):
 </a>"""
 
 
+PIMG = {"Intention Journal": "journal", "90-Day Planner": "planner", "Vision Board Kit": "vision",
+        "Word of the Month Hat": "hat", "GTKM Tote Bag": "tote", "Affirmation Cards": "cards",
+        "Bookmarks &amp; Stickers Set": "bookmarks", "Desk Reminder": "desk", "Self-Care Gift Box": "gift"}
+
+
 def product(n, name, price, why, tag="", cat=""):
     t = f'<span class="tag">{tag}</span>' if tag else ""
+    img = f'<img src="assets/generic/{PIMG[name]}.svg" alt="{name}" loading="lazy">' if name in PIMG else ""
     return f"""<div class="product-card reveal" data-cat="{cat}">
-  <div class="ph ph--{n}" data-label="Product photo">{t}</div>
+  <div class="ph ph--{n}" data-label="Product photo">{img}{t}</div>
   <h3>{name}</h3>
   <p class="why">{why}</p>
   <div class="row"><span class="price price--tbc">Price TBC</span><button class="btn" data-add="{name}" data-price="0">Add to Cart</button></div>
@@ -252,7 +258,7 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Tools for your journey</span><h2>From the shop</h2></div><a class="link" href="shop.html">Explore products →</a></div>
     <div class="featured-product reveal">
-      <div class="ph ph--3" data-label="Getting to Know Me Book"><span class="tag" style="position:absolute;top:14px;left:14px;background:var(--ivory-light);color:var(--burgundy);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px">Bestseller</span></div>
+      <div class="ph ph--3" data-label="Getting to Know Me Book"><img src="assets/generic/book.svg" alt="Getting to Know Me Book"><span class="tag" style="position:absolute;top:14px;left:14px;background:var(--ivory-light);color:var(--burgundy);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px">Bestseller</span></div>
       <div>
         <span class="eyebrow">The book</span>
         <h2>Getting to Know Me</h2>
@@ -271,7 +277,7 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
 
 <section class="section section--ivory" id="story">
   <div class="wrap grid grid-2" style="align-items:center">
-    {ph(5, "Founder portrait", "ph--tall")}
+    {ph(5, "Our story", "ph--tall", "generic/story.svg")}
     <div>
       <span class="eyebrow">Our story</span>
       <h2>A project born from one simple question: who am I?</h2>
@@ -418,9 +424,9 @@ learn = head("Learn & Explore — GTKM", "Articles, interviews, expert perspecti
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">On our bookshelf</span><h2>Book recommendations</h2></div></div>
     <div class="grid grid-3">
-      <div class="book reveal">{ph(3, "Cover")}<div><h3>Book title</h3><span class="by">Author name</span><p>A short note on why this book belongs on your journey.</p></div></div>
-      <div class="book reveal">{ph(2, "Cover")}<div><h3>Book title</h3><span class="by">Author name</span><p>A short note on why this book belongs on your journey.</p></div></div>
-      <div class="book reveal">{ph(5, "Cover")}<div><h3>Book title</h3><span class="by">Author name</span><p>A short note on why this book belongs on your journey.</p></div></div>
+      <div class="book reveal">{ph(3, "Book cover", img="generic/cover1.svg")}<div><h3>Book title</h3><span class="by">Author name</span><p>A short note on why this book belongs on your journey.</p></div></div>
+      <div class="book reveal">{ph(2, "Book cover", img="generic/cover2.svg")}<div><h3>Book title</h3><span class="by">Author name</span><p>A short note on why this book belongs on your journey.</p></div></div>
+      <div class="book reveal">{ph(5, "Book cover", img="generic/cover3.svg")}<div><h3>Book title</h3><span class="by">Author name</span><p>A short note on why this book belongs on your journey.</p></div></div>
     </div>
   </div>
 </section>
@@ -431,7 +437,7 @@ shop = head("Tools for Your Journey | Shop — GTKM", "Thoughtful products to ac
 <section class="section">
   <div class="wrap">
     <div class="featured-product reveal">
-      <div class="ph ph--3" data-label="Getting to Know Me Book"></div>
+      <div class="ph ph--3" data-label="Getting to Know Me Book"><img src="assets/generic/book.svg" alt="Getting to Know Me Book"></div>
       <div>
         <span class="eyebrow">Featured · The book</span>
         <h2>Getting to Know Me</h2>

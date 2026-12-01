@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4ECE4"/><stop offset="1" stop-color="#F4ECE4"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#252326" flood-opacity=".18"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+
+<g filter="url(#sh)" transform="rotate(-6 260 400)"><rect x="220" y="180" width="80" height="400" rx="6" fill="#641F31"/><circle cx="260" cy="215" r="9" fill="#F4ECE4"/></g><g filter="url(#sh)" transform="rotate(2 370 400)"><rect x="330" y="180" width="80" height="400" rx="6" fill="#D4A5A5"/><circle cx="370" cy="215" r="9" fill="#F4ECE4"/></g><g filter="url(#sh)" transform="rotate(8 480 400)"><rect x="440" y="180" width="80" height="400" rx="6" fill="#C8B6A8"/><circle cx="480" cy="215" r="9" fill="#F4ECE4"/></g>
+<g filter="url(#sh)"><circle cx="600" cy="560" r="70" fill="#F4ECE4"/><circle cx="600" cy="560" r="58" fill="none" stroke="#641F31" stroke-width="2"/></g>
+<text x="600" y="570" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="30" font-weight="500" fill="#641F31" letter-spacing="0" text-anchor="middle" font-style="italic">grow</text>
+<g filter="url(#sh)"><circle cx="190" cy="600" r="50" fill="#D4A5A5"/></g>
+<text x="190" y="608" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" fill="#641F31" letter-spacing="0" text-anchor="middle" font-style="normal">♡</text>
+
+</svg>

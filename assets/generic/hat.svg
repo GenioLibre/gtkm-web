@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4ECE4"/><stop offset="1" stop-color="#f0e4dc"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#252326" flood-opacity=".18"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+
+<g transform="translate(160 640) rotate(-10) scale(1.2)" fill="#C8B6A8"><path d="M0 0 C 20 -40 60 -50 90 -40 C 70 -10 40 10 0 0Z"/><path d="M0 0 C -10 -30 10 -70 40 -90 C 45 -55 30 -20 0 0Z" opacity=".7"/></g>
+<g filter="url(#sh)">
+  <path d="M220 470 C 220 300 330 230 420 230 C 520 230 600 310 600 470 Z" fill="#641F31"/>
+  <path d="M200 470 L 640 470 C 700 480 720 520 690 530 C 600 520 350 510 200 505 Z" fill="#4d1725"/>
+</g>
+<path d="M420 232 L420 470" stroke="#4d1725" stroke-width="3"/>
+<circle cx="420" cy="232" r="10" fill="#4d1725"/>
+<text x="420" y="420" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="40" font-weight="500" fill="#F4ECE4" letter-spacing="0" text-anchor="middle" font-style="italic">Intention</text>
+
+</svg>

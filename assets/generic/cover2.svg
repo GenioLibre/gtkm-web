@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D4A5A5"/><stop offset="1" stop-color="#D4A5A5"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#252326" flood-opacity=".18"/></filter>
+</defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+
+<rect x="40" y="40" width="520" height="820" fill="none" stroke="#641F31" stroke-width="2" opacity=".6"/>
+<text x="300" y="380" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="76" font-weight="500" fill="#641F31" letter-spacing="0" text-anchor="middle" font-style="italic">Small<tspan x='300' dy='70'>Steps</tspan></text>
+<line x1="240" y1="560" x2="360" y2="560" stroke="#641F31" stroke-width="2"/>
+<text x="300" y="760" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="600" fill="#641F31" letter-spacing="5" text-anchor="middle" font-style="normal">AUTHOR NAME</text>
+
+</svg>

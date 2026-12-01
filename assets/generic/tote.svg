@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8B6A8"/><stop offset="1" stop-color="#bda898"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#252326" flood-opacity=".18"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+
+<g transform="translate(620 220) rotate(150) scale(1.1)" fill="#D4A5A5"><path d="M0 0 C 20 -40 60 -50 90 -40 C 70 -10 40 10 0 0Z"/><path d="M0 0 C -10 -30 10 -70 40 -90 C 45 -55 30 -20 0 0Z" opacity=".7"/></g>
+<path d="M320 300 C 320 170 480 170 480 300" fill="none" stroke="#C8B6A8" stroke-width="16"/>
+<g filter="url(#sh)"><path d="M230 290 L570 290 L600 650 L200 650 Z" fill="#fbf8f4"/></g>
+<text x="400" y="450" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="64" font-weight="500" fill="#641F31" letter-spacing="6" text-anchor="middle" font-style="normal">GTKM</text>
+<line x1="330" y1="480" x2="470" y2="480" stroke="#641F31" stroke-width="2"/>
+<text x="400" y="520" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="600" fill="#641F31" letter-spacing="4" text-anchor="middle" font-style="normal">GETTING TO KNOW ME</text>
+
+</svg>

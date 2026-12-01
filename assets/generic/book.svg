@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4ECE4"/><stop offset="1" stop-color="#efe3d8"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#252326" flood-opacity=".18"/></filter>
+</defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+
+<g transform="translate(150 650) rotate(-20) scale(1.4)" fill="#C8B6A8"><path d="M0 0 C 20 -40 60 -50 90 -40 C 70 -10 40 10 0 0Z"/><path d="M0 0 C -10 -30 10 -70 40 -90 C 45 -55 30 -20 0 0Z" opacity=".7"/></g><g transform="translate(640 180) rotate(160) scale(1)" fill="#D4A5A5"><path d="M0 0 C 20 -40 60 -50 90 -40 C 70 -10 40 10 0 0Z"/><path d="M0 0 C -10 -30 10 -70 40 -90 C 45 -55 30 -20 0 0Z" opacity=".7"/></g>
+<g filter="url(#sh)">
+  <rect x="250" y="150" width="320" height="460" rx="6" fill="#641F31"/>
+  <rect x="250" y="150" width="26" height="460" fill="#4d1725"/>
+  <rect x="566" y="158" width="10" height="444" fill="#F4ECE4"/>
+</g>
+<text x="423" y="300" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="64" font-weight="500" fill="#F4ECE4" letter-spacing="4" text-anchor="middle" font-style="normal">GTKM</text>
+<line x1="363" y1="330" x2="483" y2="330" stroke="#D4A5A5" stroke-width="2"/>
+<text x="423" y="380" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" fill="#F4ECE4" letter-spacing="0" text-anchor="middle" font-style="italic">Getting to</text>
+<text x="423" y="420" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" fill="#F4ECE4" letter-spacing="0" text-anchor="middle" font-style="italic">Know Me</text>
+<text x="423" y="560" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="600" fill="#D4A5A5" letter-spacing="4" text-anchor="middle" font-style="normal">A GUIDED JOURNEY</text>
+
+</svg>
