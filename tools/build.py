@@ -104,7 +104,7 @@ FOOT = f"""</main>
 """
 
 
-IMG = {1: "02_self_discovery.png", 2: "04_personal_growth.png", 3: "03_emotional_wellbeing.png",
+IMG = {1: "02_self_discovery.png", 2: "04_personal_growth.png", 3: "03_emotional_wellbeing.webp",
        4: "10_writing.png", 5: "09_lake.png", 6: "07_mindful_living.png"}
 
 
@@ -243,7 +243,7 @@ home = head("GTKM — Getting to Know Me Project", "Your journey starts with you
 
 <section class="section section--ivory" id="community">
   <div class="wrap grid grid-2" style="align-items:center">
-    {ph(3, "A quiet moment of reflection", "ph--tall", "03_emotional_wellbeing.png")}
+    {ph(3, "A quiet moment of reflection", "ph--tall", "03_emotional_wellbeing.webp")}
     <div>
       <span class="eyebrow">Our Community · Question of the month</span>
       <h2>What does living with intention look like for you?</h2>
