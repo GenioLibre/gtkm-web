@@ -4,7 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, test photographs could belong to any wellness blog; slots are named so the client's own editorial photos replace them one for one */
 /* Hallmark · waive 42 · colophon with three link lists, Explore, About, Social · a WordPress footer menu needs these three groups and the brief asks for them */
 /* Hallmark · waive 23 · burgundy headings and one burgundy button in the hero, the declared full-palette posture · the brand manual names burgundy the GTKM ink, so heads carry it */
-/* Hallmark · waive 77 · the featured story's circle photograph is absolutely positioned, 620px wide, so the band has mass · the reference layout asked for by the client */
+/* Hallmark · waive 77 · the featured story's circle photograph is absolutely positioned, up to 760px wide, so the band has mass · the reference layout asked for by the client */
 /* Hallmark · waive 83 · six path photos, three posts, an Instagram row · the brief asks for six photographic sections plus the Instagram feed, all test photos to be replaced */
 /* Sin animaciones ni transiciones (pedido del proyecto): los estados hover/active cambian al instante */
 /* Hallmark · answered F3 · text-wrap: balance comes from base.css on every h1 to h3 */
@@ -106,14 +106,33 @@ details > summary::-webkit-details-marker { display: none; }
 .word__body { display: grid; justify-items: start; gap: var(--space-md); padding-bottom: var(--space-sm); }
 .word__def { font: 500 var(--text-2xl)/1.25 var(--font-display); max-width: 24ch; }
 
-/* ---------- Featured story: rose field, circle cut by the edge ---------- */
-.feature { position: relative; overflow: clip; background: var(--color-field); color: var(--color-field-ink); padding-block: var(--section-gap-s); }
-.feature__media { position: absolute; top: 50%; left: 0; width: min(46vw, 620px); aspect-ratio: 1; margin: 0; border-radius: 50%; overflow: hidden; transform: translate(-28%, -50%); }
+/* ---------- Featured story: rose field, circle cut by the left edge (ref: caitlindasilva.com) ---------- */
+.feature {
+  --circle: clamp(440px, 42vw, 760px);
+  position: relative; overflow: clip;
+  display: flex; align-items: center;
+  min-height: calc(var(--circle) + var(--space-3xl) * 2);
+  padding-block: var(--space-3xl);
+  background-color: var(--color-field);
+  background-image:
+    radial-gradient(circle at 62% 18%, var(--color-dust) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 64%, var(--color-dust) 0 3px, transparent 4px),
+    radial-gradient(circle at 91% 30%, var(--color-dust) 0 2px, transparent 3px),
+    radial-gradient(circle at 55% 82%, var(--color-dust) 0 4px, transparent 5px),
+    radial-gradient(circle at 70% 40%, var(--color-dust-soft) 0 9px, transparent 10px),
+    radial-gradient(circle at 96% 86%, var(--color-dust-soft) 0 12px, transparent 13px),
+    radial-gradient(circle, var(--color-dust-soft) 0 1px, transparent 1.5px);
+  background-size: auto, auto, auto, auto, auto, auto, 46px 46px;
+  color: var(--color-field-ink);
+}
+.feature__media { position: absolute; top: 50%; left: 0; width: var(--circle); aspect-ratio: 1; margin: 0; border-radius: 50%; overflow: hidden; transform: translate(-25%, -50%); }
 .feature__media img { width: 100%; height: 100%; object-fit: cover; }
-.feature__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 420px; align-items: center; }
-.feature__text { grid-column: 2; display: grid; justify-items: start; gap: var(--space-lg); }
-.feature__text h2 { color: var(--color-field-ink); max-width: 16ch; }
-.feature__meta { font-size: var(--text-sm); font-weight: 500; }
+.feature__text { position: relative; display: grid; justify-items: start; gap: var(--space-lg); flex: 0 1 38rem; min-width: 0; margin-left: calc(var(--circle) * 0.75 + var(--space-3xl)); margin-right: var(--gutter); }
+.feature__text h2 { max-width: 14ch; font-size: var(--text-display-s); line-height: 1.05; color: var(--color-field-ink); }
+.feature__excerpt { font-size: var(--text-lead); line-height: 1.5; max-width: 34ch; }
+.feature__meta { display: flex; flex-wrap: wrap; gap: var(--space-md); font-size: var(--text-sm); font-weight: 500; }
+.feature__meta a { color: var(--color-field-ink); }
+.btn--large { min-height: 52px; padding: 0 var(--space-2xl); font-size: var(--text-md); }
 
 /* ---------- Recent articles ---------- */
 .posts { padding-block: var(--section-gap-s); }
@@ -182,10 +201,9 @@ details > summary::-webkit-details-marker { display: none; }
   .hero__grid, .downloads__grid { grid-template-columns: minmax(0, 1fr); }
   .hero__media { justify-self: start; max-width: 360px; }
   .word__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .feature { padding-top: 0; }
-  .feature__media { position: relative; top: auto; width: min(80vw, 420px); transform: translate(-20%, -20%); margin-bottom: calc(-1 * var(--space-2xl)); }
-  .feature__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .feature__text { grid-column: 1; }
+  .feature { --circle: min(78vw, 440px); flex-direction: column; align-items: stretch; min-height: 0; padding-block: var(--space-2xl); }
+  .feature__media { position: relative; top: auto; transform: translateX(-22%); margin-bottom: var(--space-xl); }
+  .feature__text { flex: none; margin-inline: var(--gutter); }
   .posts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .posts__grid .post:nth-child(3) { display: none; }
   .downloads { padding-top: calc(var(--space-3xl) + var(--space-xl)); }
