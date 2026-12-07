@@ -32,6 +32,8 @@
   --color-field: var(--color-rose);
   --color-field-ink: var(--color-burgundy);
   --color-focus: oklch(40% 0.19 8);
+  --color-rose-ink: oklch(52% 0.1 12);        /* deeper rose for small accents on ivory */
+  --color-blush: oklch(95% 0.02 15);           /* palest rose, contact band */
   --color-dust: oklch(94.8% 0.015 68 / 0.55);     /* ivory specks on the rose band */
   --color-dust-soft: oklch(94.8% 0.015 68 / 0.22);
   --color-overlay: oklch(24% 0.035 8 / 0.08);
@@ -41,6 +43,6 @@
   --font-outlier: var(--font-body);
   --display-weight: 500;
 
-  --radius-card: 6px; --radius-pill: 999px; --radius-arch: 999px 999px 0 0; --rule-hair: 1px; --shadow-card: none;
+  --radius-card: 6px; --radius-soft: 24px; --radius-field: 10px; --radius-pill: 999px; --radius-arch: 999px 999px 0 0; --rule-hair: 1px; --shadow-card: none; --shadow-soft: 0 1px 2px oklch(24% 0.035 8 / 0.05);
   --tracking-display: -0.015em;
 }

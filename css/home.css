@@ -7,6 +7,7 @@
 /* Hallmark · waive 77 · the featured story's circle photograph is absolutely positioned, up to 760px wide, so the band has mass · the reference layout asked for by the client */
 /* Hallmark · waive 83 · six path photos, three posts, an Instagram row · the brief asks for six photographic sections plus the Instagram feed, all test photos to be replaced */
 /* Sin animaciones ni transiciones (pedido del proyecto): los estados hover/active cambian al instante */
+/* Hallmark · dismissed F4 · the contact form keeps the rose submit of the client's reference; burgundy stays the page primary */
 /* Hallmark · answered F3 · text-wrap: balance comes from base.css on every h1 to h3 */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -172,6 +173,40 @@ details > summary::-webkit-details-marker { display: none; }
 .gram__grid a:hover img { opacity: 0.88; }
 .gram__grid a:active img { opacity: 0.75; }
 
+/* ---------- Contact: Let's connect (ref: caitlindasilva.com) ---------- */
+.contact { padding-block: var(--section-gap-s); background: linear-gradient(180deg, var(--color-paper), var(--color-blush)); }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: start; }
+.contact__intro { display: grid; justify-items: start; gap: var(--space-md); color: var(--color-ink-2); }
+.contact__intro > p { max-width: 42ch; line-height: 1.75; }
+.contact__hello { display: inline-flex; align-items: center; gap: var(--space-xs); font: italic 500 var(--text-2xl)/1 var(--font-display); color: var(--color-rose-ink); }
+.contact__title { font-size: var(--text-display-s); text-transform: uppercase; letter-spacing: 0; line-height: 1; max-width: 10ch; }
+.contact__rule { width: min(280px, 100%); height: auto; margin-block: var(--space-xs) var(--space-md); color: var(--color-rose-ink); }
+.contact__note { display: grid; gap: var(--space-sm); margin-top: var(--space-lg); padding: var(--space-xl); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-soft); }
+.contact__note h3 { font-size: var(--text-xl); text-transform: uppercase; letter-spacing: 0; color: var(--color-accent); }
+.contact__note p { line-height: 1.75; }
+
+.contact__form { position: relative; display: grid; gap: var(--space-lg); padding: var(--space-2xl); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: calc(var(--radius-soft) + 4px); box-shadow: var(--shadow-soft); }
+.contact__form-heart { position: absolute; top: var(--space-xl); right: var(--space-xl); color: var(--color-rule); }
+.contact__form-title { font-size: var(--text-2xl); text-transform: uppercase; letter-spacing: 0; padding-right: var(--space-2xl); }
+.contact__form-lead { margin-top: calc(-1 * var(--space-sm)); color: var(--color-ink-2); }
+.field { display: grid; gap: var(--space-xs); }
+.field label { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+.field input, .field textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-field); background: var(--color-paper); color: var(--color-ink); outline: 2px solid transparent; outline-offset: -3px; }
+.field textarea { min-height: 128px; resize: vertical; }
+.field input:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); }
+.field input:user-invalid, .field textarea:user-invalid { border-color: var(--color-error); }
+.field input:disabled, .field textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.field__icon { position: relative; }
+.field__icon svg { position: absolute; left: var(--space-md); top: 50%; transform: translateY(-50%); color: var(--color-rose-ink); pointer-events: none; }
+.field__icon input { padding-left: calc(var(--space-md) + var(--space-lg)); }
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: start; font-size: var(--text-sm); color: var(--color-ink-2); cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: var(--space-3xs) 0 0; accent-color: var(--color-accent); }
+.check input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--rose { background: var(--color-rose); border-color: var(--color-rose); color: var(--color-burgundy); }
+.btn--rose:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.btn--rose:active { background: var(--color-rose); }
+.btn--block { width: 100%; }
+
 /* ---------- Footer: colophon ---------- */
 .site-footer { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--space-3xl) var(--space-xl); font-size: var(--text-sm); }
 .site-footer .container { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-2xl); }
@@ -211,6 +246,7 @@ details > summary::-webkit-details-marker { display: none; }
   .downloads__curve { width: 760px; top: var(--space-md); }
   .downloads__media { max-width: 280px; }
   .gram__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
 }
 
 /* ---------- Phone ---------- */
@@ -227,5 +263,7 @@ details > summary::-webkit-details-marker { display: none; }
   .posts__grid { grid-template-columns: minmax(0, 1fr); }
   .posts__grid .post:nth-child(3) { display: grid; }
   .signup__row { flex-direction: column; }
+  .contact__form { padding: var(--space-xl) var(--space-lg); }
+  .contact__note { padding: var(--space-lg); }
   .site-footer__nav { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
 }
