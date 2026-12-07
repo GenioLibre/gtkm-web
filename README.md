@@ -1,48 +1,45 @@
 # GTKM — Getting to Know Me Project
 
-Prototipo visual de la nueva web de **Getting to Know Me Project**, hecho en HTML/CSS/JS simple a partir del brief de diseño, el manual de marca y el mockup de referencia.
+Maqueta en **HTML + CSS** (sin JavaScript) de la nueva web de Getting to Know Me Project. Se pasará a **WordPress**.
 
-Sirve como **guía para la diseñadora/el diseñador** que hará la versión final en **Wix** (manteniendo Wix Stores, PayPal, checkout, inventario y correos).
+## Etapa 1 · Home (en revisión)
 
-## Ver la web
+`index.html` + `css/home.css`. Abrir `index.html` en el navegador.
 
-Abrir `index.html` en el navegador. No necesita instalar nada.
-
-Para publicarla gratis: en GitHub → **Settings → Pages → Deploy from branch → `main` / root**.
-
-## Páginas
-
-| Archivo | Sección |
+| Sección | Qué es |
 |---|---|
-| `index.html` | Home: hero, 6 áreas, palabra del mes, artículos, recurso gratis, comunidad, tienda, historia, newsletter, footer |
-| `discover.html` | 01 · Discover Yourself |
-| `grow.html` | 02 · Grow With Intention |
-| `community.html` | 03 · Our Community |
-| `learn.html` | 04 · Learn & Explore |
-| `shop.html` | 05 · Tools for Your Journey \| Shop |
-| `resources.html` | 06 · Free Resources |
+| Header | Logo centrado, menú de las 6 áreas debajo, buscador y "Subscribe". En móvil, menú con `<details>` (sin JS) |
+| Hero | "Your journey starts with you." + texto del brief + foto en arco |
+| Six paths | Mosaico de las 6 áreas con foto y tarjeta |
+| Word of the Month | Banda burdeos con la palabra del mes |
+| Featured story | Banda rosa con foto circular cortada por el borde |
+| New in the journal | Últimos 3 artículos |
+| Free downloads | Foto en arco, texto curvo "free downloads", suscripción por email + enlace a recursos |
+| Instagram | 4 fotos recientes |
+| Footer | Logo marfil, 3 listas de enlaces, legales |
 
-## Marca
+La tienda no aparece en el Home: solo en el menú ("Tools for Your Journey").
 
-- **Colores:** Burgundy `#641F31` · Ivory `#F4ECE4` · Taupe `#C8B6A8` · Rosa empolvado `#D4A5A5` · Charcoal `#252326`
-- **Tipografías:** Cormorant Garamond (títulos) · Montserrat (navegación, botones, textos)
-- Variables en `css/styles.css` (`:root`).
+**Todo el contenido es de prueba** (textos, fechas, @gtkmproject, fotos). Las fotos están en `assets/img/*.webp` con nombres por sección (`hero.webp`, `area-discover.webp`…): se reemplazan una por una con las fotos reales.
 
-## Notas para Wix
+## Marca (Manual de Marca GTKM)
 
-- Los bloques de color con etiqueta (ej. "Hero — editorial, natural light") son **espacios para fotos editoriales**. Reemplazar por fotografía real.
-- El carrito y los formularios son **demo**. En Wix usar Wix Stores, Wix Forms y la lista de suscriptores nativa.
-- Blog: usar Wix Blog con categorías por área (un artículo puede estar en varias áreas, sin duplicar).
-- Recursos gratis: PDFs con registro por email (Wix Forms / Members) según el recurso.
-- Comunidad: empezar con comentarios del blog; luego Wix Forum si crece.
-- Diseño pensado primero para móvil.
+- Burdeos `#641F31` · Rosa `#D3A5A4` · Marfil `#F5ECE3`
+- Cormorant (títulos) · Montserrat (textos)
+- Variables en `css/tokens.css`. Base en `css/base.css`.
 
-## Editar páginas
+## Paso a WordPress
 
-Cabecera, menú y pie están en `tools/build.py`. Cambiar ahí y correr:
+- `css/tokens.css` → `theme.json` (colores, fuentes, espaciados) o el inicio de `style.css`.
+- Bloques marcados en el HTML: `header.php`, `footer.php`; cada sección del Home puede ser un patrón de bloques.
+- Menú: `wp_nav_menu()` en el header (escritorio y móvil) y en el footer.
+- Buscador: ya usa `action="/"` y `name="s"`, como WordPress.
+- Artículos y Word of the Month: entradas del blog (categoría por área).
+- Formulario de email: conectar al plugin de email marketing.
+- Tienda: WooCommerce + PayPal (Etapa 3).
 
-```
-python tools/build.py .
-```
+## Páginas internas (Etapa 2)
 
-Eso vuelve a crear los 7 archivos `.html`.
+`discover.html`, `grow.html`, `community.html`, `learn.html`, `shop.html`, `resources.html` siguen con el diseño anterior (`css/styles.css`, `js/main.js`, `tools/build.py`). Se rehacen en la Etapa 2 con el sistema del Home.
+
+Diseño revisado con la skill Hallmark (`sloplint`: 0 FAIL).
